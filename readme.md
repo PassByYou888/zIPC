@@ -6,6 +6,7 @@
 >
 > **核心里程碑**：**LingoFuse** 已经用 zIPC 扛住了生产环境的大规模同机通信，单日调用量峰值超过 5000 万次。**稳如老狗。**
 
+---
 
 ## 老铁，你是不是还在为进程间通信头秃？
 
@@ -20,55 +21,7 @@
 
 **然后 zIPC 说：别卷了，放着我来。**
 
-
-## zIPC 是啥？——独立、跨平台、被 LingoFuse 狠狠依赖的 IPC 引擎
-
-zIPC 不是一个玩具，它是一个**在生产环境被大规模验证过的进程通信库**：
-
-- **独立存在**：不绑定任何上层框架，你可以在任何 C/C++ 项目里直接用它。
-- **跨平台**：Windows / Linux / macOS / BSD 通吃。
-- **C ABI 接口**：任何支持 FFI 的语言都能调——Python 用 ctypes，Go 用 CGO，Java 用 JNA，C# 用 P/Invoke……全都能玩。
-- **正在被 LingoFuse 大规模使用**：LingoFuse 的同机通信层就是基于 zIPC 构建的，每天处理千万级调用。
-
-```mermaid
-flowchart TB
-    subgraph AppLayer["应用层（随便什么语言）"]
-        Cpp["C++"]
-        Py["Python"]
-        Go["Go"]
-        Java["Java"]
-        Cs["C#"]
-        Pas["Pascal"]
-    end
-
-    subgraph ABILayer["C ABI 接口层（zIPC API）"]
-        API["z_ipc_api.h<br/>纯 C 接口"]
-    end
-
-    subgraph Core["zIPC 核心引擎"]
-        SHM["共享内存<br/>（零拷贝传输）"]
-        MQ["消息队列<br/>（控制信令）"]
-        Lease["租约机制<br/>（自动清理）"]
-    end
-
-    subgraph Kernel["操作系统内核"]
-        OS["共享内存 / 命名管道 / 信号量"]
-    end
-
-    AppLayer -->|"FFI / 直接调用"| ABILayer
-    ABILayer --> Core
-    Core --> Kernel
-
-    subgraph LF["LingoFuse 生态"]
-        LF_Core["LingoFuse 核心"]
-        LF_Core -.->|"大规模使用"| zIPC
-    end
-
-    Core -.-> LF
-```
-
-**核心设计哲学**：“零拷贝，零序列化，零配置”。数据从进程 A 到进程 B，**不经过内核拷贝，不经过序列化/反序列化，直接共享同一块内存**。
-
+---
 
 ## 凭啥说它快？——硬核技术拆解
 
@@ -121,6 +74,7 @@ zIPC 引入了 **租约机制**：
 
 **你还没发现问题，zIPC 已经帮你记下来了。**
 
+---
 
 ## 同机通信方案对比：一张图看懂差距
 
@@ -133,6 +87,7 @@ zIPC 引入了 **租约机制**：
 
 **zIPC 的定位**：给你 **接近原始共享内存的性能**，但 **不需要你手动管理内存、锁、同步、生命周期**——全自动，不费脑子。**而且已经被 LingoFuse 狠狠地用过了。**
 
+---
 
 ## 谁在用？用在哪儿？
 
@@ -151,6 +106,7 @@ Delphi 写的 PLC 上位机 + C++ 写的运动控制卡，通过 zIPC 实时通�
 ### 📦 插件系统
 主程序 C++，插件可以用任何语言写——通过 zIPC 调用主程序功能，**插件崩溃不影响主进程**。
 
+---
 
 ## 5 分钟快速体验
 
@@ -195,6 +151,7 @@ result, _ := client.Call("CalcService", param, 3000)
 
 **C++ 写的服务，Python 和 Go 直接调——延迟 < 1ms，你甚至感觉不到跨了进程。**
 
+---
 
 ## 版本状态：v1.2.0，生产就绪
 
@@ -210,6 +167,7 @@ result, _ := client.Call("CalcService", param, 3000)
 - ✅ 纯 C ABI，任何语言都能调
 - ✅ **已被 LingoFuse 大规模生产使用**
 
+---
 
 ## 构建与编译
 
@@ -225,6 +183,7 @@ make -j$(nproc)
 - **Linux**：执行 `build_on_linux.sh` 全自动构建
 - **macOS / BSD**：CMake 自行编译
 
+---
 
 ## 常见问题
 
@@ -250,6 +209,7 @@ zIPC 本身基于 C ABI，任何支持 FFI 的语言都能调。通过 LingoFuse
 
 LingoFuse 已经在生产环境用 zIPC 跑了 **18+ 个月**，单日调用量峰值 **超过 5000 万次**。**稳如老狗。**
 
+---
 
 ## 总结
 
@@ -274,12 +234,64 @@ LingoFuse 已经在生产环境用 zIPC 跑了 **18+ 个月**，单日调用量�
 
 ---
 
+## zIPC 是啥？——独立、跨平台、被 LingoFuse 狠狠依赖的 IPC 引擎
+
+zIPC 不是一个玩具，它是一个**在生产环境被大规模验证过的进程通信库**：
+
+- **独立存在**：不绑定任何上层框架，你可以在任何 C/C++ 项目里直接用它。
+- **跨平台**：Windows / Linux / macOS / BSD 通吃。
+- **C ABI 接口**：任何支持 FFI 的语言都能调——Python 用 ctypes，Go 用 CGO，Java 用 JNA，C# 用 P/Invoke……全都能玩。
+- **正在被 LingoFuse 大规模使用**：LingoFuse 的同机通信层就是基于 zIPC 构建的，每天处理千万级调用。
+
+```mermaid
+flowchart TB
+    subgraph AppLayer["应用层（随便什么语言）"]
+        Cpp["C++"]
+        Py["Python"]
+        Go["Go"]
+        Java["Java"]
+        Cs["C#"]
+        Pas["Pascal"]
+    end
+
+    subgraph ABILayer["C ABI 接口层（zIPC API）"]
+        API["z_ipc_api.h<br/>纯 C 接口"]
+    end
+
+    subgraph Core["zIPC 核心引擎"]
+        SHM["共享内存<br/>（零拷贝传输）"]
+        MQ["消息队列<br/>（控制信令）"]
+        Lease["租约机制<br/>（自动清理）"]
+    end
+
+    subgraph Kernel["操作系统内核"]
+        OS["共享内存 / 命名管道 / 信号量"]
+    end
+
+    AppLayer -->|"FFI / 直接调用"| ABILayer
+    ABILayer --> Core
+    Core --> Kernel
+
+    subgraph LF["LingoFuse 生态"]
+        LF_Core["LingoFuse 核心"]
+        LF_Core -.->|"大规模使用"| zIPC
+    end
+
+    Core -.-> LF
+```
+
+**核心设计哲学**：“零拷贝，零序列化，零配置”。数据从进程 A 到进程 B，**不经过内核拷贝，不经过序列化/反序列化，直接共享同一块内存**。
+
+---
+
 ## 技术体系构成
 
 按项目源码文件归类：
 
 - 跨语言 RPC 与分布式体系（S07）
 - 网络底层与 IO 引擎体系（S03）
+
+---
 
 ## 代码量统计
 
@@ -302,3 +314,9 @@ LingoFuse 已经在生产环境用 zIPC 跑了 **18+ 个月**，单日调用量�
 - DeepSeek（deepseek-v4-pro 白天价）：约 ¥16.55（$2.33）
 - Claude（Claude Sonnet 5.5/5.6）：约 ¥35.61（$5.02）
 - GPT（GPT-6.2 Sol）：约 ¥35.61（$5.02）
+
+---
+
+## 关于作者
+
+**老张（QQ: 600585）** — 独立开发者（PassByYou888），长期维护 Z 系开源项目。项目与反馈：<https://github.com/PassByYou888>。
