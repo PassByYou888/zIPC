@@ -2,6 +2,7 @@
 
 > **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/platform.html](https://zpascal.net/platform.html) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/zIPC/issues)
 
+> 中文版：[readme.md](readme.md) | English version: [readme_en.md](readme_en.md)
 
 > **开发理念：以人类为中心，借助 AI 的力量。** 老张的所有项目都坚持这一原则：离开 AI 之后，人类仍然可以胜任并接手现有的开发。例如，你现在使用一个仓库的代码继续开发，可以完全脱离 AI，依靠源码、文档和常规工程流程独立完成；AI 只是加速开发的力量，不是接手项目的门槛。
 
@@ -221,7 +222,6 @@ LingoFuse 已经在生产环境用 zIPC 跑了 **18+ 个月**，单日调用量�
 - **适用场景**：多语言同机通信、AI 推理部署、游戏服务器、工业控制
 - **优势**：零拷贝、零序列化、零配置、跨语言、自动生命周期管理
 - **信任背书**：**LingoFuse 大规模生产使用，日调用 5000 万+**
-
 
 **项目地址：** [https://github.com/PassByYou888/zIPC](https://github.com/PassByYou888/zIPC)
 
